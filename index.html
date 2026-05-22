@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Granta Airlines — Ваш билет | R386VY</title>
+  <meta name="description" content="Просмотр купленного авиабилета Granta Airlines. Рейс R386VY, Уфа — Камышлы, 23.05.2026" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated background particles -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <div class="header__logo" id="header-logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 2L18 10H26L20 15L22 23L14 18L6 23L8 15L2 10H10L14 2Z" fill="url(#logoGrad)" />
+            <defs>
+              <linearGradient id="logoGrad" x1="2" y1="2" x2="26" y2="23" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">GRANTA</span>
+          <span class="logo-sub">AIRLINES</span>
+        </div>
+      </div>
+      <nav class="header__nav" id="header-nav">
+        <a href="#" class="nav-link" id="nav-ticket">Мой билет</a>
+        <a href="#" class="nav-link" id="nav-services">Сервисы</a>
+        <a href="#" class="nav-link" id="nav-support">Поддержка</a>
+      </nav>
+      <div class="header__actions">
+        <button class="btn-download" id="btn-download-header">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1v9M4 7l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Скачать
+        </button>
+        <div class="user-avatar" id="user-avatar">МА</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero section -->
+  <section class="hero" id="hero">
+    <div class="hero__content">
+      <div class="hero__badge" id="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Билет оплачен</span>
+      </div>
+      <h1 class="hero__title" id="hero-title">
+        Ваш рейс<br />
+        <span class="hero__route">
+          <span class="route-from">УФА</span>
+          <span class="route-arrow">
+            <svg class="plane-icon" viewBox="0 0 60 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 12h52M46 6l8 6-8 6" stroke="url(#arrowGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20 12L28 4l2 3-4 5 4 5-2 3L20 12Z" fill="url(#planeGrad)"/>
+              <defs>
+                <linearGradient id="arrowGrad" x1="0" y1="12" x2="54" y2="12" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#3b82f6"/>
+                  <stop offset="1" stop-color="#60a5fa"/>
+                </linearGradient>
+                <linearGradient id="planeGrad" x1="20" y1="4" x2="30" y2="20" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#60a5fa"/>
+                  <stop offset="1" stop-color="#93c5fd"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="route-to">КАМЫШЛЫ</span>
+        </span>
+      </h1>
+      <p class="hero__date" id="hero-date">23 мая 2026 &nbsp;·&nbsp; Рейс R386VY</p>
+    </div>
+    <div class="hero__countdown" id="hero-countdown">
+      <p class="countdown-label">До вылета осталось</p>
+      <div class="countdown-timer" id="countdown-timer">
+        <div class="countdown-unit">
+          <span id="cd-days">00</span>
+          <small>дней</small>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit">
+          <span id="cd-hours">00</span>
+          <small>часов</small>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit">
+          <span id="cd-mins">00</span>
+          <small>минут</small>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit">
+          <span id="cd-secs">00</span>
+          <small>секунд</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main content -->
+  <main class="main" id="main-content">
+
+    <!-- Digital Boarding Pass -->
+    <section class="ticket-section" id="ticket-section">
+      <div class="section-label" id="section-label-ticket">
+        <span>01</span>
+        <span>ПОСАДОЧНЫЙ ТАЛОН</span>
+      </div>
+
+      <div class="boarding-pass" id="boarding-pass">
+        <!-- Left part of the pass -->
+        <div class="boarding-pass__main">
+          <div class="bp-header">
+            <div class="bp-airline">
+              <div class="bp-logo-mark"></div>
+              <div>
+                <span class="bp-airline-name">GRANTA AIRLINES</span>
+                <span class="bp-ticket-type">Посадочный талон / Boarding Pass</span>
+              </div>
+            </div>
+            <div class="bp-flight-badge" id="bp-flight">R386VY</div>
+          </div>
+
+          <div class="bp-route">
+            <div class="bp-city bp-city--from">
+              <span class="bp-iata">UFA</span>
+              <span class="bp-city-name">Уфа</span>
+              <span class="bp-airport">Аэропорт им. Мустая Карима</span>
+            </div>
+            <div class="bp-route-mid">
+              <div class="bp-route-line">
+                <div class="bp-route-dot"></div>
+                <div class="bp-route-dashes"></div>
+                <div class="bp-plane-mid">
+                  <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 20l5-2 3-10 4 4 10-4-2 6 6 1-5 4-1 7-5-3-5 3-2-4-8-2z" fill="url(#planeFill)"/>
+                    <defs>
+                      <linearGradient id="planeFill" x1="2" y1="8" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#60a5fa"/>
+                        <stop offset="1" stop-color="#1d4ed8"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <div class="bp-route-dashes"></div>
+                <div class="bp-route-dot"></div>
+              </div>
+              <span class="bp-duration">2ч 30м</span>
+            </div>
+            <div class="bp-city bp-city--to">
+              <span class="bp-iata">KMY</span>
+              <span class="bp-city-name">Камышлы</span>
+              <span class="bp-airport">Аэропорт Камышлы</span>
+            </div>
+          </div>
+
+          <div class="bp-details">
+            <div class="bp-detail-group">
+              <div class="bp-detail">
+                <span class="bp-detail-label">Пассажир</span>
+                <span class="bp-detail-value">MAGDANOVA SABINA A.</span>
+              </div>
+              <div class="bp-detail">
+                <span class="bp-detail-label">Дата</span>
+                <span class="bp-detail-value">23 МАЯ 2026</span>
+              </div>
+              <div class="bp-detail">
+                <span class="bp-detail-label">Вылет</span>
+                <span class="bp-detail-value highlight-time">14:00</span>
+              </div>
+            </div>
+            <div class="bp-detail-group">
+              <div class="bp-detail">
+                <span class="bp-detail-label">Рейс</span>
+                <span class="bp-detail-value mono">R386VY / 102</span>
+              </div>
+              <div class="bp-detail">
+                <span class="bp-detail-label">Класс</span>
+                <span class="bp-detail-value">Бизнес (J)</span>
+              </div>
+              <div class="bp-detail">
+                <span class="bp-detail-label">Посадка до</span>
+                <span class="bp-detail-value highlight-time">13:00</span>
+              </div>
+            </div>
+            <div class="bp-detail-group">
+              <div class="bp-detail">
+                <span class="bp-detail-label">Место</span>
+                <span class="bp-detail-value seat-big">1A</span>
+              </div>
+              <div class="bp-detail">
+                <span class="bp-detail-label">Выход</span>
+                <span class="bp-detail-value gate-big">1</span>
+              </div>
+              <div class="bp-detail">
+                <span class="bp-detail-label">ETK</span>
+                <span class="bp-detail-value mono small-mono">4212428265365C1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tear line -->
+        <div class="boarding-pass__tear">
+          <div class="tear-circle tear-circle--top"></div>
+          <div class="tear-line"></div>
+          <div class="tear-circle tear-circle--bottom"></div>
+        </div>
+
+        <!-- Right stub -->
+        <div class="boarding-pass__stub">
+          <div class="stub-header">
+            <div class="bp-logo-mark small"></div>
+            <span>GRANTA</span>
+          </div>
+          <div class="stub-route">
+            <span class="stub-iata">UFA</span>
+            <div class="stub-arrow">→</div>
+            <span class="stub-iata">KMY</span>
+          </div>
+          <div class="stub-details">
+            <div class="stub-detail">
+              <small>Имя</small>
+              <span>M. SABINA A.</span>
+            </div>
+            <div class="stub-detail">
+              <small>Дата</small>
+              <span>23.05.2026</span>
+            </div>
+            <div class="stub-detail">
+              <small>Рейс</small>
+              <span>R386VY</span>
+            </div>
+            <div class="stub-detail">
+              <small>Место</small>
+              <span class="stub-seat">1A</span>
+            </div>
+            <div class="stub-detail">
+              <small>Выход</small>
+              <span>1</span>
+            </div>
+          </div>
+          <div class="stub-barcode" id="stub-barcode">
+            <canvas id="barcode-canvas" width="80" height="140"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="ticket-actions" id="ticket-actions">
+        <button class="action-btn action-btn--primary" id="btn-boarding-pass">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1v11M5 8l4 4 4-4M2 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Посадочный талон
+        </button>
+        <button class="action-btn" id="btn-add-calendar">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1" y="3" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M1 7h16M6 1v4M12 1v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          В календарь
+        </button>
+        <button class="action-btn" id="btn-share">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="14" cy="3" r="2" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="15" r="2" stroke="currentColor" stroke-width="1.5"/><circle cx="4" cy="9" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 8l6-4M6 10l6 4" stroke="currentColor" stroke-width="1.5"/></svg>
+          Поделиться
+        </button>
+      </div>
+    </section>
+
+    <!-- Flight Info Cards -->
+    <section class="info-section" id="info-section">
+      <div class="section-label" id="section-label-info">
+        <span>02</span>
+        <span>ДЕТАЛИ РЕЙСА</span>
+      </div>
+
+      <div class="info-grid" id="info-grid">
+        <div class="info-card" id="card-status">
+          <div class="info-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4M12 2a10 10 0 100 20A10 10 0 0012 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="info-card__content">
+            <span class="info-card__label">Статус рейса</span>
+            <span class="info-card__value status-on-time">По расписанию</span>
+          </div>
+          <div class="info-card__pulse"></div>
+        </div>
+
+        <div class="info-card" id="card-terminal">
+          <div class="info-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M4 21V7l8-4 8 4v14M9 21v-5h6v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="info-card__content">
+            <span class="info-card__label">Терминал / Выход</span>
+            <span class="info-card__value">Терминал A · Выход 1</span>
+          </div>
+        </div>
+
+        <div class="info-card" id="card-baggage">
+          <div class="info-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="6" y="8" width="12" height="13" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M9 8V5a1 1 0 011-1h4a1 1 0 011 1v3M3 13h2M19 13h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="info-card__content">
+            <span class="info-card__label">Багаж</span>
+            <span class="info-card__value">1 × 23 кг · 1 × ручная кладь</span>
+          </div>
+        </div>
+
+        <div class="info-card" id="card-meal">
+          <div class="info-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 11l19-9-9 19-2-8-8-2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="info-card__content">
+            <span class="info-card__label">Питание</span>
+            <span class="info-card__value">Включено · Бизнес</span>
+          </div>
+        </div>
+
+        <div class="info-card" id="card-aircraft">
+          <div class="info-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M22 16.5L12 6 2 16.5M12 6v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6 21h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="info-card__content">
+            <span class="info-card__label">Воздушное судно</span>
+            <span class="info-card__value">Superjet 100</span>
+          </div>
+        </div>
+
+        <div class="info-card" id="card-seat-map">
+          <div class="info-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="7" height="9" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="4" width="7" height="9" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M3 17h18M7 17v3M17 17v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="info-card__content">
+            <span class="info-card__label">Место на борту</span>
+            <span class="info-card__value">1A · Бизнес · У окна</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seat Map Interactive -->
+    <section class="seatmap-section" id="seatmap-section">
+      <div class="section-label">
+        <span>03</span>
+        <span>СХЕМА САЛОНА</span>
+      </div>
+      <div class="seatmap-container" id="seatmap-container">
+        <div class="plane-nose"></div>
+        <div class="seatmap" id="seatmap">
+          <!-- Business class -->
+          <div class="class-label biz-label">Бизнес</div>
+          <div class="seats-row" id="seat-row-1">
+            <div class="seat seat--occupied seat--selected" id="seat-1A" data-seat="1A" title="Ваше место">
+              <span>1A</span>
+            </div>
+            <div class="seat-aisle"></div>
+            <div class="seat seat--occupied" id="seat-1B" data-seat="1B">
+              <span>1B</span>
+            </div>
+          </div>
+          <div class="seats-row" id="seat-row-2">
+            <div class="seat seat--free" id="seat-2A" data-seat="2A"><span>2A</span></div>
+            <div class="seat-aisle"></div>
+            <div class="seat seat--free" id="seat-2B" data-seat="2B"><span>2B</span></div>
+          </div>
+          <!-- Economy class label -->
+          <div class="class-divider"></div>
+          <div class="class-label eco-label">Эконом</div>
+          <div class="seats-row">
+            <div class="seat seat--free" data-seat="3A"><span>3A</span></div>
+            <div class="seat seat--occupied" data-seat="3B"><span>3B</span></div>
+            <div class="seat-aisle"></div>
+            <div class="seat seat--free" data-seat="3C"><span>3C</span></div>
+            <div class="seat seat--free" data-seat="3D"><span>3D</span></div>
+          </div>
+          <div class="seats-row">
+            <div class="seat seat--occupied" data-seat="4A"><span>4A</span></div>
+            <div class="seat seat--free" data-seat="4B"><span>4B</span></div>
+            <div class="seat-aisle"></div>
+            <div class="seat seat--occupied" data-seat="4C"><span>4C</span></div>
+            <div class="seat seat--free" data-seat="4D"><span>4D</span></div>
+          </div>
+          <div class="seats-row">
+            <div class="seat seat--free" data-seat="5A"><span>5A</span></div>
+            <div class="seat seat--free" data-seat="5B"><span>5B</span></div>
+            <div class="seat-aisle"></div>
+            <div class="seat seat--free" data-seat="5C"><span>5C</span></div>
+            <div class="seat seat--occupied" data-seat="5D"><span>5D</span></div>
+          </div>
+        </div>
+        <div class="seatmap-legend" id="seatmap-legend">
+          <div class="legend-item"><div class="legend-dot legend-dot--selected"></div><span>Ваше место</span></div>
+          <div class="legend-item"><div class="legend-dot legend-dot--occupied"></div><span>Занято</span></div>
+          <div class="legend-item"><div class="legend-dot legend-dot--free"></div><span>Свободно</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Image showcase: Brochure -->
+    <section class="promo-section" id="promo-section">
+      <div class="section-label">
+        <span>04</span>
+        <span>ДОБРО ПОЖАЛОВАТЬ НА БОРТ</span>
+      </div>
+      <div class="promo-content" id="promo-content">
+        <div class="promo-image-wrap" id="promo-brochure-wrap">
+          <img src="images/brochure.jpg" alt="Granta Airlines — полёт нового поколения" class="promo-image" id="promo-brochure" />
+          <div class="promo-image-overlay">
+            <div class="overlay-text">
+              <span class="overlay-tagline">Полёт нового поколения</span>
+              <span class="overlay-sub">THE NEXT GENERATION OF FLIGHT</span>
+            </div>
+          </div>
+        </div>
+        <div class="promo-benefits" id="promo-benefits">
+          <h2 class="promo-title">Наши преимущества</h2>
+          <ul class="benefits-list" id="benefits-list">
+            <li class="benefit-item" id="benefit-1">
+              <div class="benefit-icon">✈</div>
+              <div>
+                <strong>Современный флот</strong>
+                <p>Воздушные суда нового поколения с максимальным комфортом</p>
+              </div>
+            </li>
+            <li class="benefit-item" id="benefit-2">
+              <div class="benefit-icon">🎯</div>
+              <div>
+                <strong>Пунктуальность</strong>
+                <p>97% рейсов выполняются точно по расписанию</p>
+              </div>
+            </li>
+            <li class="benefit-item" id="benefit-3">
+              <div class="benefit-icon">🛡</div>
+              <div>
+                <strong>Безопасность</strong>
+                <p>Соответствие высшим стандартам авиационной безопасности</p>
+              </div>
+            </li>
+            <li class="benefit-item" id="benefit-4">
+              <div class="benefit-icon">🍽</div>
+              <div>
+                <strong>Питание на борту</strong>
+                <p>Горячие блюда и напитки включены в стоимость билета бизнес-класса</p>
+              </div>
+            </li>
+          </ul>
+          <div class="loyalty-card" id="loyalty-card">
+            <div class="loyalty-card__inner">
+              <span class="loyalty-label">WING CLUB</span>
+              <span class="loyalty-desc">Программа лояльности Granta Airlines</span>
+              <button class="btn-loyalty" id="btn-loyalty">Присоединиться →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Original Boarding Pass image -->
+    <section class="pass-image-section" id="pass-image-section">
+      <div class="section-label">
+        <span>05</span>
+        <span>ОРИГИНАЛ ПОСАДОЧНОГО ТАЛОНА</span>
+      </div>
+      <div class="pass-image-container" id="pass-image-container">
+        <div class="pass-image-wrap" id="pass-image-wrap">
+          <img src="images/boarding-pass.png" alt="Оригинальный посадочный талон Granta Airlines — Magdanova Sabina" class="pass-image" id="pass-image" />
+          <div class="pass-image-actions" id="pass-image-actions">
+            <button class="pass-action-btn" id="btn-zoom-pass">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M15 15l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 9h4M9 7v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Увеличить
+            </button>
+            <button class="pass-action-btn" id="btn-print-pass">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="4" y="7" width="12" height="9" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M7 7V3h6v4M7 14h6M7 11h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Распечатать
+            </button>
+          </div>
+        </div>
+        <div class="pass-info-aside" id="pass-info-aside">
+          <div class="pass-qr-block" id="pass-qr-block">
+            <canvas id="qr-canvas" width="160" height="160"></canvas>
+            <span class="qr-label">Сканируйте для быстрого доступа к билету</span>
+          </div>
+          <div class="pass-etk" id="pass-etk">
+            <span class="etk-label">ETK номер</span>
+            <span class="etk-value mono" id="etk-value">4212428265365C1</span>
+            <button class="btn-copy" id="btn-copy-etk">Копировать</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety info -->
+    <section class="safety-section" id="safety-section">
+      <div class="section-label">
+        <span>06</span>
+        <span>БЕЗОПАСНОСТЬ</span>
+      </div>
+      <div class="safety-grid" id="safety-grid">
+        <div class="safety-card" id="safety-1">
+          <div class="safety-icon">🔒</div>
+          <p>Пристегните ремень безопасности во время полёта</p>
+        </div>
+        <div class="safety-card" id="safety-2">
+          <div class="safety-icon">📵</div>
+          <p>Переведите устройства в авиарежим</p>
+        </div>
+        <div class="safety-card" id="safety-3">
+          <div class="safety-icon">🚪</div>
+          <p>Ознакомьтесь с расположением аварийных выходов</p>
+        </div>
+        <div class="safety-card" id="safety-4">
+          <div class="safety-icon">👨‍✈️</div>
+          <p>Следуйте инструкциям экипажа</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="footer-logo-text">GRANTA AIRLINES</span>
+        <span class="footer-tagline">Полёт нового поколения</span>
+      </div>
+      <div class="footer__links" id="footer-links">
+        <a href="#" id="footer-link-return">Вернуть билет</a>
+        <a href="#" id="footer-link-change">Изменить данные</a>
+        <a href="#" id="footer-link-support">Поддержка</a>
+        <a href="#" id="footer-link-route">Маршрутная квитанция</a>
+      </div>
+      <div class="footer__legal">
+        <p>© 2026 Granta Airlines · granta-airlines.ru</p>
+        <p>Рейс R386VY · УФА → КАМЫШЛЫ · 23.05.2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Zoom Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <img src="images/boarding-pass.png" alt="Посадочный талон" class="modal-img" id="modal-img" />
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.5l-4 4-2-2" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span id="toast-text">Скопировано!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
